@@ -19,3 +19,7 @@ GEMINI.md
 .cursor/
 .claude/
 .github/copilot-instructions.md
+
+# local env and night run notes
+.venv/
+.proj/
