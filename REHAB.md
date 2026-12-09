@@ -15,7 +15,7 @@ This runs every cell of the notebook top to bottom in a throwaway environment an
 writes the executed copy outside the repo, so the committed `project.ipynb` is not
 modified. Nothing here touches the network, spends money, or publishes.
 
-Note: the repo declares no dependencies anywhere, so the command above pins nothing.
+Note: the command above ignores `requirements.txt` and pins nothing.
 It resolves to whatever is current. That is deliberate for a rehab run, because the
 question being asked is whether the notebook still works today.
 

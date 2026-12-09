@@ -8,7 +8,7 @@ This repo is the code for one paper, so most useful changes are fixes to the not
 git clone https://github.com/jayhemnani9910/diabetes-prediction-stacking.git
 cd diabetes-prediction-stacking
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt ruff==0.14.0
 ```
 
 ## Run and check

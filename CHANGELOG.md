@@ -4,6 +4,11 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+- `tests/check_results.py` also checks the results tables in the README and the notebook.
+
+## 2026-11-06 (v0.1.0)
+
 ### Added
 - CI that lints the notebook, runs every cell and checks the test accuracies against the README.
 - `requirements.txt` with the versions the notebook was last run with.
