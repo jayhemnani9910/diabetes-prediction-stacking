@@ -14,7 +14,7 @@ The executed notebook, with every output, is at https://jayhemnani9910.github.io
 
 ## Usage
 
-The line above runs every cell and writes the executed copy to `out/project.ipynb`, leaving the committed notebook alone. It takes a few minutes, most of it in the stacking cell. To read or edit it, open `project.ipynb` in Jupyter. To check a run against the numbers below:
+It needs Python 3.12 or newer (CI uses 3.14). The line above runs every cell and writes the executed copy to `out/project.ipynb`, leaving the committed notebook alone. It takes a few minutes, most of it in the stacking cell. To read or edit it, open `project.ipynb` in Jupyter. To check a run against the numbers below:
 
 ```
 python tests/check_results.py out/project.ipynb
