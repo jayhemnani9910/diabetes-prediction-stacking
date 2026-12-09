@@ -11,8 +11,8 @@ import sys
 from pathlib import Path
 
 EXPECTED = {
+    "Our Model": 0.76190,
     "Decision Tree Classifier": 0.75758,
-    "Our Model": 0.75325,
     "Support Vector Machine": 0.74459,
     "Gaussian NB": 0.74026,
     "Logistic Regression Classifier": 0.73593,

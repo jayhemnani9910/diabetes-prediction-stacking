@@ -26,19 +26,19 @@ Test accuracy on the 231-row held-out set (30% of the data):
 
 | Model | Test accuracy |
 |---|---|
+| Stacking ("Our Model") | 76.19% |
 | Decision Tree | 75.76% |
-| Stacking ("Our Model") | 75.32% |
 | SVM | 74.46% |
 | Gaussian NB | 74.03% |
 | Logistic Regression | 73.59% |
 | Random Forest | 72.73% |
 | ANN | 68.40% |
 
-Stacking comes second, one patient behind the Decision Tree (174 against 175 of 231 right).
+Stacking comes first, one patient ahead of the Decision Tree (176 against 175 of 231 right).
 
 The ranking is not worth much either way. With 231 test rows, one percentage point is about 2 patients, and most of these models sit within a couple of points of each other. This dataset and setup are not enough to declare a winner. The interesting part is the stacking construction, not the score.
 
-The notebook's "Beyond accuracy" section puts numbers on that. A model that always says "no" scores 65.37%. Stacking's 95% bootstrap interval runs from 70.1% to 81.0% and the Decision Tree's from 70.6% to 81.4%, and a McNemar test of the two gives p = 1.00. Both find 49 of the 80 diabetic patients and raise about as many false alarms (26 against 25). The models are also ranked on the same test set they are scored on, which flatters whichever comes first.
+The notebook's "Beyond accuracy" section puts numbers on that. A model that always says "no" scores 65.37%. Stacking's 95% bootstrap interval runs from 71.0% to 81.4% and the Decision Tree's from 70.6% to 81.4%, and a McNemar test of the two gives p = 1.00. Stacking finds fewer of the 80 diabetic patients (45 against 49) and raises fewer false alarms (20 against 25). The models are also ranked on the same test set they are scored on, which flatters whichever comes first.
 
 ## How it works
 
