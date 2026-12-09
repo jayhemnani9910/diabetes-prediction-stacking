@@ -22,17 +22,17 @@ python tests/check_results.py out/project.ipynb
 
 ## Results
 
-Test accuracy on the 231-row held-out set (30% of the data):
+Test accuracy and ROC AUC on the 231-row held-out set (30% of the data):
 
-| Model | Test accuracy |
-|---|---|
-| Stacking ("Our Model") | 76.19% |
-| Decision Tree | 75.76% |
-| SVM | 74.46% |
-| Gaussian NB | 74.03% |
-| Logistic Regression | 73.59% |
-| Random Forest | 72.73% |
-| ANN | 68.40% |
+| Model | Test accuracy | AUC |
+|---|---|---|
+| Stacking ("Our Model") | 76.19% | 0.81 |
+| Decision Tree | 75.76% | 0.79 |
+| SVM | 74.46% | 0.80 |
+| Gaussian NB | 74.03% | 0.80 |
+| Logistic Regression | 73.59% | 0.80 |
+| Random Forest | 72.73% | 0.79 |
+| ANN | 68.40% | 0.73 |
 
 Stacking comes first, one patient ahead of the Decision Tree (176 against 175 of 231 right).
 
@@ -44,7 +44,7 @@ The notebook's "Beyond accuracy" section puts numbers on that. A model that alwa
 
 A stacking model has two levels. The level-0 (base) models each make a prediction, and a level-1 (meta) model learns how to combine them.
 
-1. Load `diabetes.csv` (768 rows) and split it 70/30 with a fixed seed.
+1. Download the Pima data from OpenML (768 rows) and split it 70/30 with a fixed seed.
 2. Zeros in Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction and Age are missing values, so they are filled with the mean of the training rows. The filling sits inside each model's pipeline, so every cross-validation fold uses the mean of its own training rows. Pregnancies is left alone, since 0 is a real value there.
 3. Train six level-0 models:
    - Gaussian Naive Bayes
@@ -61,7 +61,7 @@ Every model sets `random_state = 42`, so the notebook gives the same answer ever
 
 ## Dataset
 
-`diabetes.csv` is the Pima Indians Diabetes Database: 768 patients, all women of Pima Indian heritage aged 21 or older, with 8 measurements each and whether they showed signs of diabetes. The original owner is the National Institute of Diabetes and Digestive and Kidney Diseases. Vincent Sigillito (Johns Hopkins APL) donated it to the UCI Machine Learning Repository in 1990. UCI has since taken it down; [OpenML](https://www.openml.org/d/37) still hosts it with the original notes. The notebook's feature definitions come from a Kaggle copy. The MIT license does not cover the dataset. It was first described in:
+The notebook downloads the Pima Indians Diabetes Database from [OpenML dataset 37](https://www.openml.org/d/37) with scikit-learn's `fetch_openml`. The first run needs internet; after that scikit-learn caches it in `~/scikit_learn_data`. The data are 768 patients, all women of Pima Indian heritage aged 21 or older, with 8 measurements each and whether they showed signs of diabetes. The original owner is the National Institute of Diabetes and Digestive and Kidney Diseases. Vincent Sigillito (Johns Hopkins APL) donated it to the UCI Machine Learning Repository in 1990. UCI has since taken it down; OpenML still hosts it with the original notes. The notebook's feature definitions come from a Kaggle copy. The repo does not include the data, and the MIT license does not cover it. It was first described in:
 
 > Smith, J.W., Everhart, J.E., Dickson, W.C., Knowler, W.C., and Johannes, R.S. (1988). Using the ADAP learning algorithm to forecast the onset of diabetes mellitus. *Proceedings of the Annual Symposium on Computer Application in Medical Care*, 261-265.
 

@@ -19,7 +19,7 @@ python tests/check_results.py out/project.ipynb
 ruff check project.ipynb tests
 ```
 
-The first command runs every cell and writes the executed copy to `out/`, so the committed notebook is left alone. It takes a few minutes, most of it in the stacking cell. The second checks the test accuracies against the README. CI runs all three on every push and pull request.
+The first command runs every cell and writes the executed copy to `out/`, so the committed notebook is left alone. The first run downloads the dataset from OpenML, so it needs internet. It takes a few minutes, most of it in the stacking cell. The second checks the test accuracies against the README. CI runs all three on every push and pull request.
 
 ## Changing results
 
