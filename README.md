@@ -27,25 +27,25 @@ Test accuracy on the 231-row held-out set (30% of the data):
 | Model | Test accuracy |
 |---|---|
 | Decision Tree | 75.76% |
+| Stacking ("Our Model") | 75.32% |
 | SVM | 74.46% |
 | Gaussian NB | 74.03% |
-| Random Forest | 74.03% |
 | Logistic Regression | 73.59% |
-| Stacking ("Our Model") | 71.43% |
+| Random Forest | 72.73% |
 | ANN | 68.40% |
 
-Stacking did not beat the six individual models here. It comes below five of them.
+Stacking comes second, one patient behind the Decision Tree (174 against 175 of 231 right).
 
 The ranking is not worth much either way. With 231 test rows, one percentage point is about 2 patients, and most of these models sit within a couple of points of each other. This dataset and setup are not enough to declare a winner. The interesting part is the stacking construction, not the score.
 
-The notebook's "Beyond accuracy" section puts numbers on that. A model that always says "no" scores 65.37%. Stacking's 95% bootstrap interval runs from 65.4% to 77.5% and the Decision Tree's from 70.6% to 81.4%, and a McNemar test of the two gives p = 0.20. Both find 49 of the 80 diabetic patients; stacking just raises more false alarms. The models are also ranked on the same test set they are scored on, which flatters whichever comes first.
+The notebook's "Beyond accuracy" section puts numbers on that. A model that always says "no" scores 65.37%. Stacking's 95% bootstrap interval runs from 70.1% to 81.0% and the Decision Tree's from 70.6% to 81.4%, and a McNemar test of the two gives p = 1.00. Both find 49 of the 80 diabetic patients and raise about as many false alarms (26 against 25). The models are also ranked on the same test set they are scored on, which flatters whichever comes first.
 
 ## How it works
 
 A stacking model has two levels. The level-0 (base) models each make a prediction, and a level-1 (meta) model learns how to combine them.
 
 1. Load `diabetes.csv` (768 rows) and split it 70/30 with a fixed seed.
-2. Zeros in Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction and Age are missing values, so they are filled with the training-set mean. Pregnancies is left alone, since 0 is a real value there.
+2. Zeros in Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction and Age are missing values, so they are filled with the mean of the training rows. The filling sits inside each model's pipeline, so every cross-validation fold uses the mean of its own training rows. Pregnancies is left alone, since 0 is a real value there.
 3. Train six level-0 models:
    - Gaussian Naive Bayes
    - Random Forest

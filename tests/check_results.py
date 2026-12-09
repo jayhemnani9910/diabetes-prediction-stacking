@@ -12,11 +12,11 @@ from pathlib import Path
 
 EXPECTED = {
     "Decision Tree Classifier": 0.75758,
+    "Our Model": 0.75325,
     "Support Vector Machine": 0.74459,
     "Gaussian NB": 0.74026,
-    "Random Forest Classifier": 0.74026,
     "Logistic Regression Classifier": 0.73593,
-    "Our Model": 0.71429,
+    "Random Forest Classifier": 0.72727,
     "ANN": 0.68398,
 }
 

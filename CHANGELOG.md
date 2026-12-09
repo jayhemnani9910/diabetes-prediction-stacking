@@ -8,6 +8,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - "Beyond accuracy" section: an always-"no" baseline, recall, precision, F1, bootstrap intervals and a McNemar test of stacking against the Decision Tree.
 
 ### Changed
+- Zero filling moved inside each model's pipeline, so cross-validation folds no longer see the mean of the rows they are scored on. Random Forest drops from 74.03% to 72.73% and stacking rises from 71.43% to 75.32%.
 - `tests/check_results.py` also checks the results tables in the README and the notebook.
 - Correlations leave out the zeros that mean "missing", which changes the strongest pairs.
 - Searches raise on a failed fit instead of scoring it 0.
