@@ -4,8 +4,13 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+- "Beyond accuracy" section: an always-"no" baseline, recall, precision, F1, bootstrap intervals and a McNemar test of stacking against the Decision Tree.
+
 ### Changed
 - `tests/check_results.py` also checks the results tables in the README and the notebook.
+- Correlations leave out the zeros that mean "missing", which changes the strongest pairs.
+- Searches raise on a failed fit instead of scoring it 0.
 
 ## 2026-11-06 (v0.1.0)
 
