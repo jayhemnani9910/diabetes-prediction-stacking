@@ -39,11 +39,18 @@ ROW = re.compile(r"^\|\s*\**(.+?)\**\s*\|\s*\**([0-9.]+)%", re.M)
 
 def check_table(label, text):
     """Return True if every model in EXPECTED is in the table with the right accuracy."""
-    rows = {TABLE_NAMES.get(name, name): float(value) for name, value in ROW.findall(text)}
+    rows = {}
     ok = True
+    for name, value in ROW.findall(text):
+        name = TABLE_NAMES.get(name, name)
+        if name in rows:
+            print(f"FAIL {label} table, {name}: more than one row")
+            ok = False
+        rows[name] = float(value)
     for name, want in EXPECTED.items():
         got = rows.get(name)
-        if got is None or abs(got - round(want * 100, 2)) > 1e-9:
+        # The table has 2 decimals, so allow half a step plus the rounding in EXPECTED.
+        if got is None or abs(got - want * 100) > 0.006:
             print(f"FAIL {label} table, {name}: expected {want * 100:.2f}%, got {got}")
             ok = False
     if ok:
