@@ -13,7 +13,7 @@ OUT=$(mktemp -d) && uv run --no-project \
 
 This runs every cell of the notebook top to bottom in a throwaway environment and
 writes the executed copy outside the repo, so the committed `project.ipynb` is not
-modified. Nothing here touches the network, spends money, or publishes.
+modified. The only network call is the dataset download from OpenML on the first run. Nothing here spends money or publishes.
 
 Note: the command above ignores `requirements.txt` and pins nothing.
 It resolves to whatever is current. That is deliberate for a rehab run, because the
@@ -52,7 +52,7 @@ Run it on the executed copy. It checks the test accuracies against the README. C
 
 ## Needs credentials
 
-None. The dataset is committed as `diabetes.csv` and nothing reaches the network.
+None. The notebook downloads the dataset from OpenML (dataset 37) on the first run and scikit-learn caches it.
 
 ## Known broken, leave alone
 
