@@ -38,6 +38,8 @@ Stacking did not beat the six individual models here. It comes below five of the
 
 The ranking is not worth much either way. With 231 test rows, one percentage point is about 2 patients, and most of these models sit within a couple of points of each other. This dataset and setup are not enough to declare a winner. The interesting part is the stacking construction, not the score.
 
+The notebook's "Beyond accuracy" section puts numbers on that. A model that always says "no" scores 65.37%. Stacking's 95% bootstrap interval runs from 65.4% to 77.5% and the Decision Tree's from 70.6% to 81.4%, and a McNemar test of the two gives p = 0.20. Both find 49 of the 80 diabetic patients; stacking just raises more false alarms. The models are also ranked on the same test set they are scored on, which flatters whichever comes first.
+
 ## How it works
 
 A stacking model has two levels. The level-0 (base) models each make a prediction, and a level-1 (meta) model learns how to combine them.
@@ -62,6 +64,13 @@ Every model sets `random_state = 42`, so the notebook gives the same answer ever
 `diabetes.csv` is the Pima Indians Diabetes Database: 768 patients, all women of Pima Indian heritage aged 21 or older, with 8 measurements each and whether they showed signs of diabetes. The original owner is the National Institute of Diabetes and Digestive and Kidney Diseases. Vincent Sigillito (Johns Hopkins APL) donated it to the UCI Machine Learning Repository in 1990. UCI has since taken it down; [OpenML](https://www.openml.org/d/37) still hosts it with the original notes. The notebook's feature definitions come from a Kaggle copy. The MIT license does not cover the dataset. It was first described in:
 
 > Smith, J.W., Everhart, J.E., Dickson, W.C., Knowler, W.C., and Johannes, R.S. (1988). Using the ADAP learning algorithm to forecast the onset of diabetes mellitus. *Proceedings of the Annual Symposium on Computer Application in Medical Care*, 261-265.
+
+## Limitations
+
+- The data are 768 Pima Indian women aged 21 or older. Nothing here says how the models do for anyone else.
+- Many values are missing and filled with the training mean: Insulin is 0 in 374 rows (49%) and SkinThickness in 227 (30%).
+- There is one 70/30 split with 231 test rows. With the models this close, a different split could change the ranking.
+- This reproduces a paper's method. It is not a medical tool.
 
 ## Paper
 
